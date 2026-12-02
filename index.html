@@ -8756,7 +8756,8 @@ function CustomerDB({
   const [picForm, setPicForm] = useState({
     nama: "",
     jabatan: "",
-    noHp: ""
+    noHp: "",
+    email: ""
   });
   // Index of the PIC currently being edited in the Client form (null = adding a new PIC).
   const [editPicIdx, setEditPicIdx] = useState(null);
@@ -8772,7 +8773,8 @@ function CustomerDB({
   const [reviewPicForm, setReviewPicForm] = useState({
     nama: "",
     jabatan: "",
-    noHp: ""
+    noHp: "",
+    email: ""
   });
   const openReviewReq = req => {
     setReviewReq(req);
@@ -8793,7 +8795,8 @@ function CustomerDB({
     setReviewPicForm({
       nama: "",
       jabatan: "",
-      noHp: ""
+      noHp: "",
+      email: ""
     });
   };
   const removeReviewPic = i => setReviewForm(f => ({
@@ -8917,7 +8920,7 @@ function CustomerDB({
     if (groupNamaFor(c).toLowerCase().includes(q)) return true;
     return false;
   });
-  const CUSTOMER_TEMPLATE_HEADERS = ["id", "salesManager", "nama", "category", "currency", "picNama", "picJabatan", "picNoHp", "alamat", "telepon", "email", "shippingAddress", "billingAddress", "npwp", "taxPayer", "nitku", "taxAddress"];
+  const CUSTOMER_TEMPLATE_HEADERS = ["id", "salesManager", "nama", "category", "currency", "picNama", "picJabatan", "picNoHp", "picEmail", "alamat", "telepon", "email", "shippingAddress", "billingAddress", "npwp", "taxPayer", "nitku", "taxAddress"];
   // Master Group CRUD — Owner/GM only. Kept intentionally simple (name only, no separate
   // module) since Group exists purely to tag which Database Client companies belong under the
   // same corporate group; the dropdown in the Add/Edit Client form references clientGroups by id.
@@ -8993,7 +8996,8 @@ function CustomerDB({
     setPicForm({
       nama: "",
       jabatan: "",
-      noHp: ""
+      noHp: "",
+      email: ""
     });
   };
   const startEditPic = i => {
@@ -9002,7 +9006,8 @@ function CustomerDB({
     setPicForm({
       nama: p.nama || "",
       jabatan: p.jabatan || "",
-      noHp: p.noHp || ""
+      noHp: p.noHp || "",
+      email: p.email || ""
     });
     setEditPicIdx(i);
   };
@@ -9011,7 +9016,8 @@ function CustomerDB({
     setPicForm({
       nama: "",
       jabatan: "",
-      noHp: ""
+      noHp: "",
+      email: ""
     });
   };
   const removePic = i => {
@@ -9180,7 +9186,8 @@ function CustomerDB({
     const pics = c.pics && c.pics.length ? c.pics : [{
       nama: "",
       jabatan: "",
-      noHp: ""
+      noHp: "",
+      email: ""
     }];
     return pics.map(p => ({
       id: c.id,
@@ -9191,6 +9198,7 @@ function CustomerDB({
       picNama: p.nama,
       picJabatan: p.jabatan,
       picNoHp: p.noHp,
+      picEmail: p.email || "",
       alamat: c.alamat,
       telepon: c.telepon,
       email: c.email,
@@ -9228,7 +9236,8 @@ function CustomerDB({
       if (r.picNama) grouped[id].pics.push({
         nama: r.picNama,
         jabatan: r.picJabatan || "",
-        noHp: r.picNoHp || ""
+        noHp: r.picNoHp || "",
+        email: r.picEmail || ""
       });
     });
     const newCustomers = [...customers];
@@ -9780,7 +9789,7 @@ function CustomerDB({
   }, "KONTAK / PIC (bisa lebih dari satu)"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
-      gridTemplateColumns: "1.5fr 1fr 1fr auto",
+      gridTemplateColumns: "1.5fr 1fr 1fr 1.5fr auto",
       gap: 10,
       marginBottom: 10
     }
@@ -9805,6 +9814,13 @@ function CustomerDB({
       noHp: v
     }),
     placeholder: "No. HP"
+  }), /*#__PURE__*/React.createElement(Input, {
+    value: picForm.email,
+    onChange: v => setPicForm({
+      ...picForm,
+      email: v
+    }),
+    placeholder: "Email"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -9818,8 +9834,8 @@ function CustomerDB({
     variant: "secondary",
     onClick: cancelEditPic
   }, "Batal"))), form.pics && form.pics.length > 0 && /*#__PURE__*/React.createElement(Table, {
-    headers: ["Nama", "Jabatan", "No. HP", ""],
-    rows: form.pics.map((p, i) => [p.nama, p.jabatan, p.noHp, /*#__PURE__*/React.createElement("div", {
+    headers: ["Nama", "Jabatan", "No. HP", "Email", ""],
+    rows: form.pics.map((p, i) => [p.nama, p.jabatan, p.noHp, p.email || "-", /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 6
@@ -10066,7 +10082,7 @@ function CustomerDB({
   }, "KONTAK / PIC (bisa lebih dari satu)"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
-      gridTemplateColumns: "1.5fr 1fr 1fr auto",
+      gridTemplateColumns: "1.5fr 1fr 1fr 1.5fr auto",
       gap: 10,
       marginBottom: 10
     }
@@ -10091,12 +10107,19 @@ function CustomerDB({
       noHp: v
     }),
     placeholder: "No. HP"
+  }), /*#__PURE__*/React.createElement(Input, {
+    value: reviewPicForm.email,
+    onChange: v => setReviewPicForm({
+      ...reviewPicForm,
+      email: v
+    }),
+    placeholder: "Email"
   }), /*#__PURE__*/React.createElement(Btn, {
     size: "sm",
     onClick: addReviewPic
   }, "+ Add")), reviewForm.pics && reviewForm.pics.length > 0 && /*#__PURE__*/React.createElement(Table, {
-    headers: ["Nama", "Jabatan", "No. HP", ""],
-    rows: reviewForm.pics.map((p, i) => [p.nama, p.jabatan, p.noHp, /*#__PURE__*/React.createElement(Btn, {
+    headers: ["Nama", "Jabatan", "No. HP", "Email", ""],
+    rows: reviewForm.pics.map((p, i) => [p.nama, p.jabatan, p.noHp, p.email || "-", /*#__PURE__*/React.createElement(Btn, {
       size: "sm",
       variant: "danger",
       onClick: () => removeReviewPic(i)
